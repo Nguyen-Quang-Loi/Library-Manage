@@ -27,8 +27,9 @@ public class BooksRepository {
              PreparedStatement statement = connection.prepareStatement(
                      SELECT_COLUMNS + " ORDER BY b.title, b.book_id");
              ResultSet resultSet = statement.executeQuery()) {
-            while (resultSet.next()) {
-                books.add(mapRow(resultSet));
+            while (resultSet.next()) { // next duyệt qua 4 bưocws
+                books.add(mapRow(resultSet)); // mapRow tạo thành
+                                              // 1 đối tượng thêm vào book
             }
         }
         return books;
@@ -40,39 +41,37 @@ public class BooksRepository {
                      SELECT_COLUMNS + " WHERE b.book_id = ?")) {
             statement.setString(1, bookId);
             try (ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next()
+                return resultSet.next() // trua hoặc false
                         ? Optional.of(mapRow(resultSet))
                         : Optional.empty();
             }
         }
     }
 
-    public List<Book> searchByTitle(String title) throws SQLException {
-        List<Book> books = new ArrayList<>();
+    public Optional<Book> searchByTitle(String title) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(
                      SELECT_COLUMNS + " WHERE b.title LIKE ? ORDER BY b.title, b.book_id")) {
-            statement.setString(1, "%" + title + "%");
+            statement.setString(1, title);
             try (ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    books.add(mapRow(resultSet));
-                }
+                return resultSet.next()
+                        ? Optional.of(mapRow(resultSet))
+                        : Optional.empty();
             }
         }
-        return books;
-    }
+        }
 
     public void insert(Book book) throws SQLException {
         String sql = "INSERT INTO dbo.books "
                 + "(book_id, title, category_id, publisher_id, publication_year, "
                 + "min_reader_age, status) VALUES (?, ?, ?, ?, ?, 0, ?)";
         try (Connection connection = DatabaseConnection.getConnection()) {
-            connection.setAutoCommit(false);
+                        connection.setAutoCommit(false);
             try {
                 insertBookRow(connection, sql, book);
                 addAuthorLink(connection, book);
                 connection.commit();
-            } catch (SQLException | RuntimeException exception) {
+            } catch (SQLException | RuntimeException exception) { // sử lý lỗi
                 rollback(connection, exception);
                 throw exception;
             }
@@ -142,7 +141,7 @@ public class BooksRepository {
                 insert.setString(2, book.getAuthorId());
                 insert.setString(3, book.getBookId());
                 insert.setString(4, book.getAuthorId());
-                insert.executeUpdate();
+                insert.executeUpdate(); // thực thì insert và trả về số dòng đã thêm
             }
         }
     }

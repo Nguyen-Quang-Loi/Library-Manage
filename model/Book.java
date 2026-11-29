@@ -10,7 +10,7 @@ public class Book {
     private int totalCopies; // số bản sao
     private String status; // trạng thái
 
-    public Book() {
+    public Book() {  // tìm sách và trả sách 
     }
 
     public Book(String bookId, String title, String authorId, String categoryId,
