@@ -50,12 +50,11 @@ public class BookCopiesRepository {
                      SELECT_COLUMNS + " WHERE book_id = ? ORDER BY copy_id")) {
             statement.setString(1, bookId);
             try (ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    copies.add(mapRow(resultSet));
-                }
+                 return resultSet.next()
+                        ? Optional.of(mapBookCopy(resultSet))
+                        : Optional.empty();
             }
         }
-        return copies;
     }
 
     public void insert(BookCopies copy) throws SQLException {
