@@ -61,6 +61,16 @@ public class BookCopiesService {
         return repository.update(copy);
     }
 
+    public boolean borrowCopy(String copyId) throws SQLException {
+        ServiceValidator.requireText(copyId, "Copy ID", 5);
+        return repository.borrowCopy(copyId.trim());
+    }
+
+    public boolean returnCopy(String copyId) throws SQLException {
+        ServiceValidator.requireText(copyId, "Copy ID", 5);
+        return repository.returnCopy(copyId.trim());
+    }
+
     public boolean deleteCopy(String copyId) throws SQLException {
         ServiceValidator.requireText(copyId, "Copy ID", 5);
         return repository.deleteById(copyId.trim());

@@ -50,10 +50,33 @@ public class BookCopiesRepository {
                      SELECT_COLUMNS + " WHERE book_id = ? ORDER BY copy_id")) {
             statement.setString(1, bookId);
             try (ResultSet resultSet = statement.executeQuery()) {
-                 return resultSet.next()
-                        ? Optional.of(mapBookCopy(resultSet))
-                        : Optional.empty();
+                while (resultSet.next()) {
+                    copies.add(mapRow(resultSet));
+                }
             }
+        }
+        return copies;
+    }
+
+    public boolean borrowCopy(String copyId) throws SQLException {
+        String sql = "UPDATE dbo.book_copies "
+                + "SET copy_status = 'borrowed' "
+                + "WHERE copy_id = ? AND copy_status = 'available'";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, copyId);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    public boolean returnCopy(String copyId) throws SQLException {
+        String sql = "UPDATE dbo.book_copies "
+                + "SET copy_status = 'available' "
+                + "WHERE copy_id = ? AND copy_status = 'borrowed'";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, copyId);
+            return statement.executeUpdate() == 1;
         }
     }
 

@@ -1,39 +1,30 @@
 package model;
 
-public class Author extends Users {
-    private String biography; // tiểu sử
+public class Author {
+    private String authorId;
+    private String authorName;
 
     public Author() {
     }
 
-    public Author(String authorId, String name, String biography) {
-        setUserId(authorId);
-        setFullName(name);
-        setActive(true);
-        this.biography = biography;
+    public Author(String authorId, String authorName) {
+        this.authorId = authorId;
+        this.authorName = authorName;
     }
 
     public String getAuthorId() {
-        return getUserId();
+        return authorId;
     }
 
     public void setAuthorId(String authorId) {
-        setUserId(authorId);
+        this.authorId = authorId;
     }
 
-    public String getName() {
-        return getFullName();
+    public String getAuthorName() {
+        return authorName;
     }
 
-    public void setName(String name) {
-        setFullName(name);
-    }
-
-    public String getBiography() {
-        return biography;
-    }
-
-    public void setBiography(String biography) {
-        this.biography = biography;
+    public void setAuthorName(String authorName) {
+        this.authorName = authorName;
     }
 }

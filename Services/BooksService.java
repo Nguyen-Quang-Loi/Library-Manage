@@ -63,26 +63,6 @@ public class BooksService {
         ServiceValidator.requireText(bookId, "Book ID", 20);
         return repository.deleteById(bookId.trim());
     }
-     public static void main(String[] args) {
-       BooksService booksService = new BooksService();
+ 
+}
 
-       Book book = new Book(
-    "B0001",       // Mã sách chưa tồn tại, tối đa 20 ký tự
-    "Tên sách",    // Bắt buộc
-    "A0001",       // Mã tác giả đã có; dùng null nếu chưa có tác giả
-    "C001",        // Mã thể loại đã có; có thể dùng null
-    "P001",        // Mã nhà xuất bản đã có; có thể dùng null
-    2024,          // Năm xuất bản: từ 0 đến 65535
-    0,             // Số bản: được tính từ các bản sao thực tế
-    "active"
-);
- try {
-    booksService.addBook(book);
-    System.out.println("Thêm sách thành công");
-} catch (IllegalArgumentException e) {
-    System.out.println("Thông tin sách không hợp lệ: " + e.getMessage());
-} catch (SQLException e) {
-    System.out.println("Không thể lưu sách: " + e.getMessage());
-}
-}
-}

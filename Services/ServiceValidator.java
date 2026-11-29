@@ -35,7 +35,7 @@ public final class ServiceValidator {
         requireText(copy.getBookId(), "Book ID", 20);
         requireText(copy.getCopyCode(), "Copy code", 50);
         requireChoice(copy.getCopyStatus(), "Copy status",
-                "available", "maintenance", "retired");
+                "available", "borrowed", "maintenance", "retired");
     }
 
     public static void validateUser(Users user) {
